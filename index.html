@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportMedellin - Alquiler de Instalaciones Deportivas</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1><i class="fas fa-running"></i> SportMedellin</h1>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#deportes">Deportes</a></li>
+                <li><a href="#foro">Foro</a></li>
+                <li><a href="#tienda">Tienda</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li class="nav-auth" id="navAuth">
+                    <!-- Aquí se cargarán los botones de login/registro o perfil -->
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Modal de Login/Registro -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Iniciar Sesión</button>
+                <button class="tab-btn" data-tab="register">Registrarse</button>
+            </div>
+            
+            <form id="loginForm" class="auth-form active">
+                <h3>Iniciar Sesión</h3>
+                <input type="email" placeholder="Correo electrónico" required>
+                <input type="password" placeholder="Contraseña" required>
+                <button type="submit">Ingresar</button>
+            </form>
+            
+            <form id="registerForm" class="auth-form">
+                <h3>Registrarse</h3>
+                <input type="text" placeholder="Nombre completo" required>
+                <input type="text" placeholder="Número de cédula" required>
+                <input type="tel" placeholder="Teléfono" required>
+                <input type="email" placeholder="Correo electrónico" required>
+                <input type="password" placeholder="Crear contraseña" required>
+                <select id="userType">
+                    <option value="user">Usuario</option>
+                    <option value="admin">Administrador</option>
+                </select>
+                <button type="submit">Registrarse</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sección Hero -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h2>Reserva tu Espacio Deportivo</h2>
+            <p>Canchas de tenis, piscinas y más instalaciones premium para tu práctica deportiva</p>
+            <button class="cta-button" id="explorarBtn">Explorar Instalaciones</button>
+        </div>
+        <div class="hero-carousel">
+            <!-- Carrusel imagen -->
+            <div class="carousel" id="mainCarousel">
+                <div class="carousel-slide active">
+                    <img src="https://images.unsplash.com/photo-1554068865-24cecd4e34b8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Cancha de tenis">
+                    <div class="carousel-caption">Canchas de Tenis Profesionales</div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="/assets/images/PiscinaCarrusel.png" alt="Piscina olímpica">
+                    <div class="carousel-caption">Piscinas Olímpicas</div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="/assets/images/CanchaCarrusel.jpg" alt="Cancha de fútbol">
+                    <div class="carousel-caption">Canchas de Fútbol</div>
+                </div>
+            </div>
+            <button class="carousel-btn prev" id="prevBtn">&#10094;</button>
+            <button class="carousel-btn next" id="nextBtn">&#10095;</button>
+        </div>
+    </section>
+
+    
+    <section id="deportes" class="deportes-section">
+        <h2 class="section-title">Nuestras Instalaciones</h2>
+        <div class="deportes-grid">
+            <div class="deporte-card" data-deporte="tenis">
+                <img src="/assets/images/FotoCANCHATENIS.png" alt="Tenis">
+                <h3>Tenis</h3>
+                <p>Canchas profesionales de arcilla y cemento</p>
+                <button class="info-btn">Ver Disponibilidad</button>
+            </div>
+            <div class="deporte-card" data-deporte="natacion">
+                <img src="/assets/images/PiscinaOLPIMPICA.png" alt="Natación">
+                <h3>Piscinas</h3>
+                <p>Piscinas semiolímpicas y recreativas</p>
+                <button class="info-btn">Ver Disponibilidad</button>
+            </div>
+            <div class="deporte-card" data-deporte="futbol">
+                <img src="https://images.unsplash.com/photo-1556056504-5c7696c4c28d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1976&q=80" alt="Fútbol">
+                <h3>Fútbol</h3>
+                <p>Canchas de césped natural y sintético</p>
+                <button class="info-btn">Ver Disponibilidad</button>
+            </div>
+        </div>
+    </section>
+
+    
+    <div id="reservaModal" class="modal">
+        <div class="modal-content reserva-modal">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Reservar Instalación</h2>
+            <div class="reserva-content">
+                <div class="calendario-section">
+                    <h3>Selecciona Fecha y Hora</h3>
+                    
+                   
+                    <div class="cancha-selector">
+                        <label for="selectCancha">Seleccionar Cancha:</label>
+                        <select id="selectCancha" class="cancha-select">
+                            <option value="">-- Selecciona una cancha --</option>
+                            <option value="marte1">Cancha Marte 1</option>
+                            <option value="marte2">Cancha Marte 2</option>
+                            <option value="aristigol">Cancha Aristigol</option>
+                            <option value="envigado">Cancha Envigado</option>
+                        </select>
+                    </div>
+
+                    
+                    <div class="calendario-container">
+                        <div class="calendario-header">
+                            <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                            <h4 id="currentMonth">Febrero 2024</h4>
+                            <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="calendario-dias-semana">
+                            <div>Dom</div>
+                            <div>Lun</div>
+                            <div>Mar</div>
+                            <div>Mié</div>
+                            <div>Jue</div>
+                            <div>Vie</div>
+                            <div>Sáb</div>
+                        </div>
+                        <div class="calendario-dias" id="calendarioDias">
+                           
+                        </div>
+                    </div>
+
+                    <!-- Selector de Horas -->
+                    <div class="horas-selector">
+                        <label for="selectHoras">Horas a reservar:</label>
+                        <select id="selectHoras" class="horas-select">
+                            <option value="1">1 hora</option>
+                            <option value="2">2 horas</option>
+                            <option value="3">3 horas</option>
+                            <option value="4">4 horas</option>
+                            <option value="5">5 horas</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="reserva-info">
+                    <h3>Detalles de la Reserva</h3>
+                    <div class="precio-info">
+                        <p><strong>Cancha seleccionada:</strong> <span id="canchaSeleccionada">-</span></p>
+                        <p><strong>Fecha seleccionada:</strong> <span id="fechaSeleccionada">-</span></p>
+                        <p><strong>Precio por hora:</strong> $<span id="precioHora">50</span></p>
+                        <p><strong>Horas seleccionadas:</strong> <span id="horasSeleccionadas">2</span></p>
+                        <p><strong>Total:</strong> $<span id="totalReserva">100</span></p>
+                    </div>
+                    <button class="add-to-cart-btn" id="addToCartBtn">Agregar al Carrito</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección Foro -->
+    <section id="foro" class="foro-section">
+        <h2 class="section-title">Foro de Reseñas</h2>
+        <div class="foro-container">
+            <div class="nueva-reseña">
+                <h3>Deja tu Reseña</h3>
+                <form id="reseñaForm">
+                    <input type="text" placeholder="Título" required>
+                    <textarea placeholder="Escribe tu reseña..." required></textarea>
+                    <div class="rating">
+                        <span>Calificación:</span>
+                        <div class="stars">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                    </div>
+                    <button type="submit">Publicar Reseña</button>
+                </form>
+            </div>
+            <div class="reseñas-list" id="reseñasList">
+                <!-- Las reseñas se cargarán aquí dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Tienda -->
+    <section id="tienda" class="tienda-section">
+        <h2 class="section-title">Tienda Deportiva</h2>
+        <div class="tienda-grid" id="tiendaGrid">
+            <!-- Los productos se cargarán dinámicamente -->
+        </div>
+    </section>
+
+    <!-- Carrito de Compras -->
+    <div id="carritoSidebar" class="carrito-sidebar">
+        <div class="carrito-header">
+            <h3>Carrito de Compras</h3>
+            <span class="close-carrito">&times;</span>
+        </div>
+        <div class="carrito-items" id="carritoItems">
+            
+        </div>
+        <div class="carrito-total">
+            <p>Total: $<span id="carritoTotal">0</span></p>
+            <button class="checkout-btn" id="checkoutBtn">Proceder al Pago</button>
+        </div>
+    </div>
+
+   
+    <section id="contacto" class="contacto-section">
+        <h2 class="section-title">Contáctanos</h2>
+        <div class="contacto-container">
+            <div class="contacto-info">
+                <h3>Información de Contacto</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Cra. 70 #1-180 - Belen - Maria Luisa</p>
+                <p><i class="fas fa-phone"></i> Cel/Wpp 3217957841 / Fijo 322 09 35</p>
+                <p><i class="fas fa-envelope"></i> info@SportMedellin.com</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <form class="contacto-form" id="contactoForm">
+                <input type="text" placeholder="Nombre" required>
+                <input type="email" placeholder="Email" required>
+                <textarea placeholder="Mensaje" required></textarea>
+                <button type="submit">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+   
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SportMedellin</h3>
+                <p>Tu destino para alquiler de instalaciones deportivas de calidad.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#deportes">Deportes</a></li>
+                    <li><a href="#foro">Foro</a></li>
+                    <li><a href="#tienda">Tienda</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Términos y Condiciones</a></li>
+                    <li><a href="#">Política de Privacidad</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 SportMedellin. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Icono del Carrito -->
+    <div class="carrito-icon" id="carritoIcon">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="carrito-count" id="carritoCount">0</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/reservas.js"></script>
+    <script src="js/carrito.js"></script>
+    <script src="js/foro.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
